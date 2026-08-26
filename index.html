@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر مهامي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14162B;
+    --surface:#1E2140;
+    --surface-2:#262A52;
+    --line:#33376A;
+    --gold:#E3B23C;
+    --gold-soft:#F4D888;
+    --text:#F5F3ED;
+    --muted:#9195C4;
+    --success:#6FCF97;
+    --danger:#E56B6F;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(227,178,60,0.08), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(111,207,151,0.06), transparent 40%),
+      var(--bg);
+    font-family:'Tajawal', sans-serif;
+    color:var(--text);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:48px 16px;
+  }
+
+  .page{
+    width:100%;
+    max-width:520px;
+    background:var(--surface);
+    border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    overflow:hidden;
+    position:relative;
+    border:1px solid var(--line);
+  }
+
+  .tape{
+    position:absolute;
+    top:-14px;
+    right:36px;
+    width:100px;
+    height:34px;
+    background:linear-gradient(135deg, var(--gold), var(--gold-soft));
+    opacity:0.9;
+    transform:rotate(-4deg);
+    border-radius:2px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.25);
+  }
+
+  header{
+    padding:38px 32px 20px;
+    border-bottom:1px dashed var(--line);
+  }
+
+  header .eyebrow{
+    font-family:'Cairo', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.5px;
+    color:var(--gold);
+    margin:0 0 6px;
+  }
+
+  header h1{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    font-size:28px;
+    margin:0 0 4px;
+  }
+
+  header p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .composer{
+    display:flex;
+    gap:10px;
+    padding:24px 32px 8px;
+  }
+
+  .composer input{
+    flex:1;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 14px;
+    font-family:'Tajawal', sans-serif;
+    font-size:15px;
+    color:var(--text);
+    outline:none;
+    transition:border-color .15s ease;
+  }
+
+  .composer input::placeholder{color:var(--muted);}
+  .composer input:focus{border-color:var(--gold);}
+
+  .composer button{
+    background:var(--gold);
+    color:#1B1F3B;
+    border:none;
+    border-radius:10px;
+    padding:0 20px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .composer button:hover{background:var(--gold-soft);}
+  .composer button:active{transform:scale(0.96);}
+
+  .filters{
+    display:flex;
+    gap:6px;
+    padding:16px 32px 4px;
+  }
+
+  .filters button{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    border-radius:999px;
+    padding:6px 16px;
+    font-family:'Tajawal', sans-serif;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+
+  .filters button.active{
+    background:var(--surface-2);
+    border-color:var(--gold);
+    color:var(--gold-soft);
+  }
+
+  .list{
+    list-style:none;
+    margin:0;
+    padding:16px 12px 8px;
+    min-height:120px;
+  }
+
+  .list li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    animation:rise .25s ease;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .check{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid var(--muted);
+    flex:none;
+    cursor:pointer;
+    position:relative;
+    transition:border-color .15s ease, background .15s ease;
+  }
+
+  .check.done{
+    border-color:var(--success);
+    background:var(--success);
+  }
+
+  .check.done::after{
+    content:'';
+    position:absolute;
+    top:4px;
+    right:6px;
+    width:6px;
+    height:10px;
+    border-right:2px solid #14162B;
+    border-bottom:2px solid #14162B;
+    transform:rotate(45deg);
+  }
+
+  .list li span.text{
+    flex:1;
+    font-size:15px;
+    word-break:break-word;
+  }
+
+  .list li.completed span.text{
+    color:var(--muted);
+    text-decoration:line-through;
+  }
+
+  .remove{
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-size:18px;
+    cursor:pointer;
+    line-height:1;
+    padding:4px;
+    transition:color .15s ease;
+  }
+  .remove:hover{color:var(--danger);}
+
+  .empty{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    padding:36px 16px 44px;
+  }
+
+  footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 32px 28px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  footer button{
+    background:none;
+    border:none;
+    color:var(--gold-soft);
+    font-family:'Tajawal', sans-serif;
+    font-size:13px;
+    cursor:pointer;
+  }
+  footer button:hover{text-decoration:underline;}
+
+  @media (max-width:480px){
+    header, .composer, .filters, footer{padding-left:20px; padding-right:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="tape"></div>
+  <header>
+    <p class="eyebrow" id="today"></p>
+    <h1>دفتر مهامي</h1>
+    <p>اكتب اللي بدك تعملّه اليوم، وشطبه أول ما تخلّصه.</p>
+  </header>
+
+  <div class="composer">
+    <input type="text" id="taskInput" placeholder="أضف مهمة جديدة..." maxlength="120">
+    <button id="addBtn">إضافة</button>
+  </div>
+
+  <div class="filters">
+    <button class="active" data-filter="all">الكل</button>
+    <button data-filter="active">نشطة</button>
+    <button data-filter="completed">مكتملة</button>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <footer>
+    <span id="counter">لا توجد مهام بعد</span>
+    <button id="clearBtn">مسح المكتملة</button>
+  </footer>
+</div>
+
+<script>
+  let tasks = [];
+  let filter = 'all';
+  let idCounter = 1;
+
+  const listEl = document.getElementById('list');
+  const input = document.getElementById('taskInput');
+  const counter = document.getElementById('counter');
+  const todayEl = document.getElementById('today');
+
+  todayEl.textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  function addTask(){
+    const value = input.value.trim();
+    if(!value) return;
+    tasks.push({ id: idCounter++, text: value, done: false });
+    input.value = '';
+    render();
+  }
+
+  function toggleTask(id){
+    const t = tasks.find(t => t.id === id);
+    if(t) t.done = !t.done;
+    render();
+  }
+
+  function removeTask(id){
+    tasks = tasks.filter(t => t.id !== id);
+    render();
+  }
+
+  function clearCompleted(){
+    tasks = tasks.filter(t => !t.done);
+    render();
+  }
+
+  function setFilter(f){
+    filter = f;
+    document.querySelectorAll('.filters button').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === f);
+    });
+    render();
+  }
+
+  function render(){
+    const visible = tasks.filter(t => {
+      if(filter === 'active') return !t.done;
+      if(filter === 'completed') return t.done;
+      return true;
+    });
+
+    listEl.innerHTML = '';
+
+    if(visible.length === 0){
+      const empty = document.createElement('li');
+      empty.className = 'empty';
+      empty.style.display = 'block';
+      empty.textContent = tasks.length === 0 ? 'ما في مهام لسه، ابدأ بإضافة أول وحدة.' : 'ما في مهام تطابق هالفلتر.';
+      listEl.appendChild(empty);
+    } else {
+      visible.forEach(t => {
+        const li = document.createElement('li');
+        li.className = t.done ? 'completed' : '';
+
+        const check = document.createElement('div');
+        check.className = 'check' + (t.done ? ' done' : '');
+        check.onclick = () => toggleTask(t.id);
+
+        const span = document.createElement('span');
+        span.className = 'text';
+        span.textContent = t.text;
+
+        const del = document.createElement('button');
+        del.className = 'remove';
+        del.innerHTML = '&times;';
+        del.onclick = () => removeTask(t.id);
+
+        li.appendChild(check);
+        li.appendChild(span);
+        li.appendChild(del);
+        listEl.appendChild(li);
+      });
+    }
+
+    const remaining = tasks.filter(t => !t.done).length;
+    counter.textContent = tasks.length === 0
+      ? 'لا توجد مهام بعد'
+      : `متبقّي ${remaining} من ${tasks.length} مهمة`;
+  }
+
+  document.getElementById('addBtn').addEventListener('click', addTask);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') addTask(); });
+  document.getElementById('clearBtn').addEventListener('click', clearCompleted);
+  document.querySelectorAll('.filters button').forEach(b => {
+    b.addEventListener('click', () => setFilter(b.dataset.filter));
+  });
+
+  render();
+</script>
+
+</body>
+</html>
